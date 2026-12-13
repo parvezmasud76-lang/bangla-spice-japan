@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "";
+const BASE_URL = "https://www.spicia.co.jp";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

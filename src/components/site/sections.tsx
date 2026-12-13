@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import {
   Phone, MapPin, ShoppingBag, UtensilsCrossed, Package, CalendarHeart,
   Store, ChefHat, Sparkles, Mail, Send, ArrowRight,
@@ -494,19 +493,90 @@ export function Contact() {
       toast.error("Please enter your name and message.");
       return;
     }
+    // Preview-only: never send email or write to a real customer database.
     setBusy(true);
-    const { error } = await supabase.from("contact_inquiries").insert({
-      name: name.slice(0, 100),
-      phone: form.phone.trim() ? form.phone.trim().slice(0, 30) : null,
-      email: form.email.trim() ? form.email.trim().slice(0, 255) : null,
-      message: message.slice(0, 2000),
-    });
-    setBusy(false);
-    if (error) {
-      toast.error("Could not send. Please try again or call us directly.");
-      return;
-    }
     setForm({ name: "", phone: "", email: "", message: "" });
-    toast.success("Inquiry received. We'll get back to you shortly. ありがとうございます！");
+    setBusy(false);
+    toast.success("Preview validation passed. No inquiry was sent or saved.");
+
   };
+
+  return (
+    <section id="contact" className="py-20 sm:py-28 bg-secondary/40">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-10">
+        <div className="lg:col-span-2">
+          <span className="text-xs tracking-[0.25em] uppercase text-[oklch(0.55_0.12_85)]">Contact</span>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl text-[oklch(0.22_0.05_155)]">お問い合わせ</h2>
+          <p className="mt-4 text-muted-foreground">Reservations, catering, grocery orders or anything else — we'd love to hear from you.<br /><span className="text-sm">ご予約、ケータリング、食材のご注文など、お気軽にお問い合わせください。</span></p>
+
+          <div className="mt-8 space-y-4">
+            <a href="tel:0582403113" className="flex items-center gap-3 rounded-2xl bg-card p-4 ring-1 ring-border hover:ring-[oklch(0.78_0.13_85)] transition">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-[oklch(0.30_0.07_155)] text-[oklch(0.85_0.14_85)]"><Phone className="h-5 w-5" /></span>
+              <div><div className="text-sm text-muted-foreground">岐南店</div><div className="font-semibold">058-240-3113</div></div>
+            </a>
+            <a href="tel:0568487670" className="flex items-center gap-3 rounded-2xl bg-card p-4 ring-1 ring-border hover:ring-[oklch(0.78_0.13_85)] transition">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-[oklch(0.30_0.07_155)] text-[oklch(0.85_0.14_85)]"><Phone className="h-5 w-5" /></span>
+              <div><div className="text-sm text-muted-foreground">小牧店</div><div className="font-semibold">0568-48-7670</div></div>
+            </a>
+            <a href="mailto:info@spicia.co.jp" className="flex items-center gap-3 rounded-2xl bg-card p-4 ring-1 ring-border hover:ring-[oklch(0.78_0.13_85)] transition">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-[oklch(0.30_0.07_155)] text-[oklch(0.85_0.14_85)]"><Mail className="h-5 w-5" /></span>
+              <div><div className="text-sm text-muted-foreground">Email</div><div className="font-semibold">info@spicia.co.jp</div></div>
+            </a>
+          </div>
+        </div>
+
+        <form onSubmit={onSubmit} className="lg:col-span-3 rounded-3xl bg-card p-6 sm:p-8 ring-1 ring-border shadow-xl shadow-[oklch(0.22_0.05_155)]/5">
+          <p role="status" className="mb-4 rounded-xl bg-secondary p-3 text-sm text-muted-foreground">Test preview only — messages are not sent or saved. テスト用：送信・保存されません。</p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Field label="Name *" value={form.name} onChange={(v) => setForm({ ...form, name: v })} placeholder="お名前" />
+            <Field label="Phone" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} placeholder="090-0000-0000" type="tel" />
+          </div>
+          <div className="mt-4">
+            <Field label="Email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} placeholder="you@example.com" type="email" />
+          </div>
+          <div className="mt-4">
+            <label className="text-sm font-medium">Message *</label>
+            <textarea
+              required
+              rows={5}
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value })}
+              maxLength={2000}
+              placeholder="ご用件をご記入ください"
+              className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[oklch(0.78_0.13_85)]"
+            />
+          </div>
+          <div className="mt-6 flex flex-col sm:flex-row gap-3">
+            <button
+              type="submit"
+              disabled={busy}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[oklch(0.30_0.07_155)] px-7 py-3.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
+            >
+              <Send className="h-4 w-4" /> {busy ? "Sending…" : "Test Inquiry"}
+            </button>
+            <CallButton className="inline-flex items-center justify-center gap-2 rounded-full bg-[oklch(0.78_0.13_85)] px-7 py-3.5 text-sm font-semibold text-[oklch(0.20_0.05_155)] hover:opacity-90">
+              <Phone className="h-4 w-4" /> Call Now
+            </CallButton>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Field(props: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string }) {
+  return (
+    <div>
+      <label className="text-sm font-medium">{props.label}</label>
+      <input
+        type={props.type ?? "text"}
+        required={props.label.endsWith("*")}
+        value={props.value}
+        maxLength={255}
+        onChange={(e) => props.onChange(e.target.value)}
+        placeholder={props.placeholder}
+        className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[oklch(0.78_0.13_85)]"
+      />
+    </div>
+  );
 }

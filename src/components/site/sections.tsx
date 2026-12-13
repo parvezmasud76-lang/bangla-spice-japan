@@ -493,11 +493,26 @@ export function Contact() {
       toast.error("Please enter your name and message.");
       return;
     }
-    // Preview-only: never send email or write to a real customer database.
+    if (busy) return;
     setBusy(true);
-    setForm({ name: "", phone: "", email: "", message: "" });
-    setBusy(false);
-    toast.success("Preview validation passed. No inquiry was sent or saved.");
+    try {
+      const response = await fetch("/api/preview-contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone: form.phone.trim(), email: form.email.trim(), message }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        toast.error(result.error || "Test email could not be sent.");
+        return;
+      }
+      setForm({ name: "", phone: "", email: "", message: "" });
+      toast.success("Test email accepted by mail server. Please check your inbox.");
+    } catch {
+      toast.error("Test email could not be sent. Please check the connection and retry.");
+    } finally {
+      setBusy(false);
+    }
 
   };
 
@@ -526,7 +541,7 @@ export function Contact() {
         </div>
 
         <form onSubmit={onSubmit} className="lg:col-span-3 rounded-3xl bg-card p-6 sm:p-8 ring-1 ring-border shadow-xl shadow-[oklch(0.22_0.05_155)]/5">
-          <p role="status" className="mb-4 rounded-xl bg-secondary p-3 text-sm text-muted-foreground">Test preview only — messages are not sent or saved. テスト用：送信・保存されません。</p>
+          <p role="status" className="mb-4 rounded-xl bg-secondary p-3 text-sm text-muted-foreground">TEST ONLY — sends a real test email to the configured business inbox. Use sample data only. テストメール送信専用。</p>
           <div className="grid sm:grid-cols-2 gap-4">
             <Field label="Name *" value={form.name} onChange={(v) => setForm({ ...form, name: v })} placeholder="お名前" />
             <Field label="Phone" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} placeholder="090-0000-0000" type="tel" />
@@ -552,7 +567,7 @@ export function Contact() {
               disabled={busy}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[oklch(0.30_0.07_155)] px-7 py-3.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
             >
-              <Send className="h-4 w-4" /> {busy ? "Sending…" : "Test Inquiry"}
+              <Send className="h-4 w-4" /> {busy ? "Sending…" : "Send Test Email"}
             </button>
             <CallButton className="inline-flex items-center justify-center gap-2 rounded-full bg-[oklch(0.78_0.13_85)] px-7 py-3.5 text-sm font-semibold text-[oklch(0.20_0.05_155)] hover:opacity-90">
               <Phone className="h-4 w-4" /> Call Now

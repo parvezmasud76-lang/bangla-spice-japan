@@ -3,12 +3,13 @@ import { Menu, X, Phone } from "lucide-react";
 import { CallButton } from "@/components/site/CallButton";
 
 const links = [
-  { href: "#home", label: "Home" },
-  { href: "#menu", label: "Menu" },
-  { href: "#locations", label: "Locations" },
-  { href: "#catering", label: "Catering" },
-  { href: "#grocery", label: "Grocery" },
-  { href: "#contact", label: "Contact" },
+  { href: "#home", label: "ホーム" },
+  { href: "#menu", label: "メニュー" },
+  { href: "#locations", label: "店舗案内" },
+  { href: "#managed-news", label: "お知らせ" },
+  { href: "#catering", label: "ケータリング" },
+  { href: "#grocery", label: "食材" },
+  { href: "#contact", label: "お問い合わせ" },
 ];
 
 export function Header() {

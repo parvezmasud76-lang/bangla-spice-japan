@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/site/Header";
+import { ManagedSection, MobileActions, useWebsiteContent } from "@/components/site/ManagedContent";
 import { Footer } from "@/components/site/Footer";
 import {
   Hero, About, Services, Locations, MenuSection, Gallery, Catering, Grocery, Contact,
@@ -18,12 +19,12 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "restaurant" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://www.spicia.co.jp/" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://www.spicia.co.jp/" }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
@@ -55,21 +56,34 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const rows = useWebsiteContent();
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-20 lg:pb-0">
       <Header />
       <main>
         <Hero />
+        <ManagedSection kind="popular" rows={rows}/>
+        <MenuSection />
+        <ManagedSection kind="menu" rows={rows}/>
+        <Locations />
+        <ManagedSection kind="hours" rows={rows}/>
+        <ManagedSection kind="shop" rows={rows}/>
+        <ManagedSection kind="news" rows={rows}/>
+        <ManagedSection kind="offer" rows={rows}/>
+        <ManagedSection kind="event" rows={rows}/>
+        <ManagedSection kind="review" rows={rows}/>
+        <Grocery />
+        <ManagedSection kind="grocery" rows={rows}/>
+        <Catering />
+        <ManagedSection kind="catering" rows={rows}/>
+        <Gallery />
+        <ManagedSection kind="photo" rows={rows}/>
         <About />
         <Services />
-        <Locations />
-        <MenuSection />
-        <Gallery />
-        <Catering />
-        <Grocery />
         <Contact />
       </main>
       <Footer />
+      <MobileActions />
       <Toaster richColors position="top-center" />
     </div>
   );

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { originalPhoto, galleryPhotos } from "@/lib/original-photos";
+import type { Entry } from "@/lib/website-cms";
 import {
   Phone, MapPin, ShoppingBag, UtensilsCrossed, Package, CalendarHeart,
   Store, ChefHat, Sparkles, Mail, Send, ArrowRight,
@@ -22,11 +24,11 @@ import event from "@/assets/event.jpg";
 import cateringImg from "@/assets/catering.jpg";
 
 /* ---------------- HERO ---------------- */
-export function Hero() {
+export function Hero({rows=[]}:{rows?:Entry[]}) {
   return (
     <section id="home" className="relative min-h-[100svh] w-full overflow-hidden">
       <img
-        src={hero}
+        src={originalPhoto(hero,rows)}
         alt="Authentic halal Indian curry, tandoori chicken and naan at Bangla Kitchen Japan"
         width={1600}
         height={1200}
@@ -85,13 +87,13 @@ export function Hero() {
 }
 
 /* ---------------- ABOUT ---------------- */
-export function About() {
+export function About({rows=[]}:{rows?:Entry[]}) {
   return (
     <section id="about" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div className="relative">
           <img
-            src={restaurant}
+            src={originalPhoto(restaurant,rows)}
             alt="Bangla Kitchen restaurant interior"
             loading="lazy"
             width={1280}
@@ -144,7 +146,7 @@ const services = [
   { icon: CalendarHeart, title: "Event Sales", jp: "イベント出店", desc: "Festivals, matsuri and cultural events nationwide.", descJp: "全国のお祭り・文化イベントに出店いたします。", img: event },
   { icon: ShoppingBag, title: "Halal Grocery", jp: "ハラール食材", desc: "Imported spices, rice, lentils and halal meats.", descJp: "輸入スパイス・お米・豆類・ハラールミートを販売。", img: grocery },
 ];
-export function Services() {
+export function Services({rows=[]}:{rows?:Entry[]}) {
   return (
     <section id="services" className="deep-gradient text-white py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -162,7 +164,7 @@ export function Services() {
               className={`group relative overflow-hidden rounded-2xl gold-border bg-white/[0.03] backdrop-blur transition-all hover:bg-white/[0.06] ${i === 0 ? "lg:row-span-2 lg:col-span-1" : ""}`}
             >
               <div className={`relative overflow-hidden ${i === 0 ? "aspect-[4/5]" : "aspect-[16/10]"}`}>
-                <img src={img} alt={title} loading="lazy" width={1280} height={960} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={originalPhoto(img,rows)} alt={title} loading="lazy" width={1280} height={960} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.15_0.05_155)] via-transparent to-transparent" />
               </div>
               <div className="p-6">
@@ -311,7 +313,7 @@ const menu = [
   { key: "Drinks", jp: "ドリンク", img: drinks, desc: "Mango lassi, masala chai, fresh juices & soft drinks.", descJp: "マンゴーラッシー、マサラチャイ、フレッシュジュース、各種ソフトドリンク。" },
 ];
 
-export function MenuSection() {
+export function MenuSection({rows=[]}:{rows?:Entry[]}) {
   const [active, setActive] = useState(menu[0].key);
   return (
     <section id="menu" className="py-20 sm:py-28 bg-secondary/50">
@@ -351,7 +353,7 @@ export function MenuSection() {
                 }`}
               >
                 <div className="aspect-[5/4] overflow-hidden">
-                  <img src={m.img} alt={`${m.key} - ${m.jp}`} loading="lazy" width={1024} height={1024} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <img src={originalPhoto(m.img,rows)} alt={`${m.key} - ${m.jp}`} loading="lazy" width={1024} height={1024} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 </div>
                 <div className="p-5">
                   <div className="flex items-baseline justify-between gap-3">
@@ -392,7 +394,7 @@ const gallery = [
   { src: samosa, alt: "Samosa" },
   { src: jalebi, alt: "Jalebi dessert" },
 ];
-export function Gallery() {
+export function Gallery({rows=[],loaded=false}:{rows?:Entry[];loaded?:boolean}) {
   return (
     <section id="gallery" className="py-20 sm:py-28 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -402,7 +404,7 @@ export function Gallery() {
           <p className="mt-4 text-muted-foreground">From kitchen flames to festival nights.<br /><span className="text-sm">厨房の炎から、お祭りの夜まで。</span></p>
         </div>
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-          {gallery.map((g, i) => (
+          {(loaded?galleryPhotos(rows):gallery).map((g, i) => (
             <div key={i} className="overflow-hidden rounded-2xl group aspect-square">
               <img src={g.src} alt={g.alt} loading="lazy" width={800} height={800} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
             </div>
@@ -414,10 +416,10 @@ export function Gallery() {
 }
 
 /* ---------------- CATERING ---------------- */
-export function Catering() {
+export function Catering({rows=[]}:{rows?:Entry[]}) {
   return (
     <section id="catering" className="relative overflow-hidden py-20 sm:py-28 deep-gradient text-white">
-      <img src={cateringImg} alt="" aria-hidden loading="lazy" width={1280} height={960} className="absolute inset-0 h-full w-full object-cover opacity-25" />
+      <img src={originalPhoto(cateringImg,rows)} alt="" aria-hidden loading="lazy" width={1280} height={960} className="absolute inset-0 h-full w-full object-cover opacity-25" />
       <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.15_0.05_155)] via-[oklch(0.15_0.05_155)]/85 to-transparent" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
         <div>
@@ -445,7 +447,7 @@ export function Catering() {
           </div>
         </div>
         <div className="hidden lg:block relative">
-          <img src={event} alt="Event catering" loading="lazy" width={1280} height={960} className="rounded-3xl object-cover w-full aspect-[4/5] gold-border" />
+          <img src={originalPhoto(event,rows)} alt="Event catering" loading="lazy" width={1280} height={960} className="rounded-3xl object-cover w-full aspect-[4/5] gold-border" />
         </div>
       </div>
     </section>
@@ -453,11 +455,11 @@ export function Catering() {
 }
 
 /* ---------------- GROCERY ---------------- */
-export function Grocery() {
+export function Grocery({rows=[]}:{rows?:Entry[]}) {
   return (
     <section id="grocery" className="py-20 sm:py-28 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
-        <img src={grocery} alt="Halal grocery store" loading="lazy" width={1280} height={960} className="rounded-3xl object-cover w-full aspect-[4/3] shadow-xl" />
+        <img src={originalPhoto(grocery,rows)} alt="Halal grocery store" loading="lazy" width={1280} height={960} className="rounded-3xl object-cover w-full aspect-[4/3] shadow-xl" />
         <div>
           <span className="text-xs tracking-[0.25em] uppercase text-[oklch(0.55_0.12_85)]">Halal Grocery</span>
           <h2 className="mt-3 font-display text-4xl sm:text-5xl text-[oklch(0.22_0.05_155)]">ハラール食材店</h2>

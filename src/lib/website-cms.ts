@@ -5,7 +5,7 @@ export const kinds = [
 export type Kind = typeof kinds[number][0];
 export type Entry = {id:string;kind:Kind;title:string;description:string;category:string;branch:string;price:number|null;image_url:string;link_url:string;starts_on:string|null;ends_on:string|null;status:"draft"|"published"|"deleted";updated_at?:string};
 export const categories = ["Morning","Lunch","Dinner","Kids","Takeout","Soup & Salad","A la carte","Drinks"];
-export const blank=(kind:Kind):Entry=>({id:crypto.randomUUID(),kind,title:"",description:"",category:kind==="menu"?"Lunch":"",branch:"Both",price:null,image_url:"",link_url:"",starts_on:null,ends_on:null,status:"draft"});
+export const blank=(kind:Kind):Entry=>({id:crypto.randomUUID(),kind,title:"",description:"",category:kind==="menu"?"Lunch":kind==="photo"?"Gallery":"",branch:"Both",price:null,image_url:"",link_url:"",starts_on:null,ends_on:null,status:"draft"});
 const url=import.meta.env.VITE_CMS_SUPABASE_URL;
 const key=import.meta.env.VITE_CMS_SUPABASE_ANON_KEY;
 export const cms = url&&key?createClient(url,key):null;

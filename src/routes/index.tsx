@@ -56,14 +56,14 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const rows = useWebsiteContent();
+  const {rows,loaded} = useWebsiteContent();
   return (
     <div className="min-h-screen bg-background pb-20 lg:pb-0">
       <Header />
       <main>
-        <Hero />
+        <Hero rows={rows}/>
         <ManagedSection kind="popular" rows={rows}/>
-        <MenuSection />
+        <MenuSection rows={rows}/>
         <ManagedSection kind="menu" rows={rows}/>
         <Locations />
         <ManagedSection kind="hours" rows={rows}/>
@@ -72,14 +72,13 @@ function HomePage() {
         <ManagedSection kind="offer" rows={rows}/>
         <ManagedSection kind="event" rows={rows}/>
         <ManagedSection kind="review" rows={rows}/>
-        <Grocery />
+        <Grocery rows={rows}/>
         <ManagedSection kind="grocery" rows={rows}/>
-        <Catering />
+        <Catering rows={rows}/>
         <ManagedSection kind="catering" rows={rows}/>
-        <Gallery />
-        <ManagedSection kind="photo" rows={rows}/>
-        <About />
-        <Services />
+        <Gallery rows={rows} loaded={loaded}/>
+        <About rows={rows}/>
+        <Services rows={rows}/>
         <Contact />
       </main>
       <Footer />
